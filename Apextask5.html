@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-Commerce Site</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .product, .cart {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    img {
+      max-width: 100%;
+      border-radius: 10px;
+      height: 200px;
+      object-fit: cover;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 15px;
+      border: none;
+      background: #27ae60;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #219150;
+    }
+    .cart-items {
+      list-style: none;
+      padding: 0;
+    }
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 5px;
+    }
+    .remove-btn {
+      background: #e74c3c;
+    }
+    .remove-btn:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Mini E-Commerce</h1>
+  </header>
+
+  <section class="container">
+    <!-- Products -->
+    <div class="product">
+      <img src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg?auto=compress&cs=tinysrgb&w=600" loading="lazy" alt="Smartphone">
+      <h3>Smartphone</h3>
+      <p>$499</p>
+      <button onclick="addToCart('Smartphone', 499)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.pexels.com/photos/3394658/pexels-photo-3394658.jpeg?auto=compress&cs=tinysrgb&w=600" loading="lazy" alt="Headphones">
+      <h3>Headphones</h3>
+      <p>$99</p>
+      <button onclick="addToCart('Headphones', 99)">Add to Cart</button>
+    </div>
+
+    <div class="product">
+      <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=600" loading="lazy" alt="Laptop">
+      <h3>Laptop</h3>
+      <p>$899</p>
+      <button onclick="addToCart('Laptop', 899)">Add to Cart</button>
+    </div>
+
+    <!-- Cart Section -->
+    <div class="cart">
+      <h2>Your Cart</h2>
+      <ul class="cart-items" id="cart-items"></ul>
+      <p><strong>Total: $<span id="total">0</span></strong></p>
+      <button onclick="checkout()">Checkout</button>
+    </div>
+  </section>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      total += price;
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      total -= cart[index].price;
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartList = document.getElementById("cart-items");
+      cartList.innerHTML = "";
+      cart.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `${item.name} - $${item.price} 
+          <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>`;
+        cartList.appendChild(li);
+      });
+      document.getElementById("total").textContent = total;
+    }
+
+    function checkout() {
+      if(cart.length === 0) {
+        alert("Your cart is empty!");
+      } else {
+        alert("Checkout successful! Total: $" + total);
+        cart = [];
+        total = 0;
+        renderCart();
+      }
+    }
+  </script>
+</body>
+</html>
+
